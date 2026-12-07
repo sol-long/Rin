@@ -294,3 +294,18 @@ ln -s ../../cli/templates/git-commit-msg.sh .git/hooks/commit-msg
 - **Package Manager**: Bun
 - **Build**: Turbo for monorepo orchestration
 - **Testing**: Vitest (client), Bun native test runner (server)
+
+## Agent Handoff Protocol (cross-agent, cross-session)
+
+This repo is worked on by several agents and sessions. Git records *what* changed; the files below record what git cannot: why, current status, verification, environment gotchas, and next steps.
+
+- `.agent/STATE.md` — current snapshot. **Read it first in every session**, before any non-trivial task, then run `git status` and `git log --oneline -15` and reconcile: if STATE says work is in flight but the tree is clean, the previous session forgot to update it — fix STATE before starting.
+- `.agent/LOG.md` — append-only session log, newest first. Read the latest entries when you need the reasoning behind a decision.
+
+Rules:
+
+1. One task = one branch. Commit early, even half-done; a clean commit hands over far better than a dirty tree.
+2. "Done" includes the handoff: append a LOG entry, rewrite STATE (it is a snapshot — never append history to it; history goes to LOG), and commit them with the code (`docs(agent): ...`).
+3. LOG entry format: `## #NNN · YYYY-MM-DD · <agent> · <branch> · <commit range>` followed by **Goal / Outcome (done | partial | abandoned, with why) / Decisions / Verified (commands + results) / Left open**. Keep it under ~15 lines.
+4. Record abandoned experiments and environment quirks (this is a Windows + Git Bash host) — they stop the next agent from repeating dead ends.
+5. Do not put personal change notes in `CHANGELOG.md` (upstream release notes) or `docs/` (the published docs site).
