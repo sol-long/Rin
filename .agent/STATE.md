@@ -2,13 +2,14 @@
 
 > 这是**快照**，每次会话结束时重写受影响的小节；不要往这里追加历史（历史写在 LOG.md）。
 > 开工前先读本文件，再 `git status` + `git log --oneline -15` 核对是否过期。
+> 写"代码基线"而不是最新提交哈希——文档提交会让哈希立刻过期；精确 HEAD 以 `git log` 为准。
 
 ## 快照
 
 - 项目：Rin（openRin/Rin 的个人 fork，`origin` = https://github.com/sol-long/Rin）
-- 版本 0.3.1，HEAD `a1b0c50`（2026-12-01，"chore(release): v0.3.1"），分支 `main`，工作区干净
+- 代码基线 v0.3.1（`a1b0c50`，2026-12-01）；其上只有交接机制的 docs 提交，无代码改动。分支 `main`，工作区干净
 - 2026-12-07 clone 并 pull 到 fork 最新；fork 与上游 openRin/Rin 的差距未核对
-- 尚未做任何个人代码改动；本次只加入了交接机制（AGENTS.md 一节 + `.agent/`）
+- git 身份已配置（仅本仓库）：sol-long <79252851+sol-long@users.noreply.github.com>，来自已登录的 gh 账号
 
 ## 进行中（先 git status 核对）
 
@@ -33,7 +34,6 @@
 
 1. 安装 bun → `bun install` → 复制 `.env.example` 为 `.env` 并填写 → `bun run db:migrate` → `bun dev` 跑通（第一个真正任务，建议记为 #002）
 2. 按需添加 `upstream` remote，核对 fork 落后上游多少
-3. 配置 git 身份后提交交接文件（`docs(agent): add cross-agent handoff protocol`）
 
 ## 本机可用的验证命令
 
